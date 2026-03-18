@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   Fonts are loaded via next/font/google in layout.tsx.
+   The CSS variables --font-monument and --font-machina are set on <html>
+   and cascade down to all elements.
+   ──────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand colors */
+  --color-vusion-black: #0a0a0a;
+  --color-vusion-red: #cc0000;
+  --color-vusion-red-hover: #a30000;
+  --color-vusion-gray-900: #111111;
+  --color-vusion-gray-850: #141414;
+  --color-vusion-gray-800: #1a1a1a;
+  --color-vusion-gray-700: #2a2a2a;
+  --color-vusion-gray-500: #666666;
+  --color-vusion-gray-400: #888888;
+  --color-vusion-gray-200: #cccccc;
+
+  /* Font families — CSS vars set by next/font on <html> */
+  --font-monument: var(--font-monument), "Arial Black", sans-serif;
+  --font-machina: var(--font-machina), "Arial", sans-serif;
+}
+
+/* ─── Base styles ───────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: white;
+    font-family: var(--font-machina);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-monument);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    display: block;
+  }
+
+  ::selection {
+    background-color: #cc0000;
+    color: white;
+  }
+}
+
+/* ─── Utility classes ───────────────────────────────────────────────────── */
+@layer utilities {
+  /* Responsive container */
+  .container-vusion {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-vusion {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-vusion {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* Overline labels */
+  .label-overline {
+    font-family: var(--font-monument);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #cc0000;
+  }
+
+  /* Red glow effect (used on CTAs + hover states) */
+  .glow-red {
+    box-shadow: 0 0 24px rgba(204, 0, 0, 0.35);
+  }
+
+  .glow-red-hover:hover {
+    box-shadow: 0 0 32px rgba(204, 0, 0, 0.45);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
